@@ -1,0 +1,40 @@
+﻿<Window x:Class="ex.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ex.ViewModels"
+        Title="Интеграл"
+        Height="300"
+        Width="350">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="20">
+        <StackPanel>
+
+            <TextBlock Text="Нижний предел A"/>
+            <TextBox Margin="0,5,0,10"
+                     Text="{Binding A}" />
+
+            <TextBlock Text="Верхний предел B"/>
+            <TextBox Margin="0,5,0,10"
+                     Text="{Binding B}" />
+            <TextBlock Text="Функция f(x)"/>
+
+            <TextBox Margin="0,5,0,10"
+         Text="{Binding FunctionExpression}" />
+
+            <Button Content="Вычислить"
+                    Height="30"
+                    Command="{Binding CalculateCommand}" />
+
+            <TextBlock Margin="0,15,0,0"
+                       FontSize="16"
+                       Text="{Binding Result,
+                       StringFormat=Результат: {0:F6}}" />
+
+        </StackPanel>
+    </Grid>
+
+</Window>
